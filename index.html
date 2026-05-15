@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>設計需求單｜淨淨美學設計部</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:        #F0F0EE;
+  --surface:   #F8F8F8;
+  --white:     #FAFAF8;
+  --ink:       #1A1A1A;
+  --ink2:      #333333;
+  --ink3:      #888888;
+  --brand:     #5BCFDE;
+  --brand-lt:  rgba(91,207,222,0.12);
+  --brand-dk:  #2AABBC;
+  --danger:    #B84040;
+  --line:      rgba(0,0,0,0.08);
+  --line-md:   rgba(0,0,0,0.14);
+  --serif:     'Playfair Display', Georgia, serif;
+  --sans:      'Noto Sans TC', 'Helvetica Neue', sans-serif;
+}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  font-weight:300;
+  background:var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+  padding:0 0 6rem;
+  line-height:1.7;
+}
+
+/* ── Page wrapper ── */
+.page{max-width:660px;margin:0 auto;padding:0 1.5rem}
+
+/* ── Header ── */
+.site-header{
+  background:var(--brand);
+  text-align:center;
+  padding:2rem 1.5rem 1.75rem;
+  margin-bottom:3rem;
+}
+.site-header img{
+  height:44px;width:auto;
+  filter:brightness(0) invert(1);
+}
+.site-header .sub{
+  font-family:var(--sans);
+  font-weight:300;
+  font-size:10px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.65);
+  margin-top:.5rem;
+}
+
+/* ── Progress ── */
+.progress-row{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:2.5rem;
+}
+.progress-track{
+  flex:1;height:0.5px;background:var(--line-md);
+  position:relative;overflow:visible;
+}
+.progress-fill{
+  height:100%;background:var(--brand);
+  transition:width .5s ease;width:0%;
+}
+.progress-pct{
+  font-size:11px;letter-spacing:.06em;
+  color:var(--ink3);min-width:28px;text-align:right;
+}
+
+/* ── Notice ── */
+.notice{
+  display:flex;gap:12px;
+  padding:12px 0;
+  border-top:0.5px solid var(--line);
+  border-bottom:0.5px solid var(--line-md);
+  margin-bottom:3rem;
+  font-size:13px;font-weight:300;
+  color:var(--ink2);line-height:1.7;
+}
+.notice-accent{
+  width:1.5px;background:var(--brand);
+  flex-shrink:0;align-self:stretch;
+}
+
+/* ── Section ── */
+.section{margin-bottom:3rem}
+.section-eyebrow{
+  display:flex;align-items:baseline;gap:10px;
+  margin-bottom:1.5rem;
+}
+.section-num{
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:20px;
+  color:#5BCFDE;
+  min-width:26px;
+  line-height:1.2;
+}
+.section-title{
+  font-family:var(--serif);
+  font-size:17px;font-weight:400;
+  color:var(--ink);letter-spacing:.02em;
+}
+.section-req{
+  color:var(--danger);
+  font-family:var(--sans);
+  font-size:11px;font-weight:300;
+  margin-left:4px;
+}
+
+/* ── Fields ── */
+.row{display:grid;gap:1.5rem;margin-bottom:1.5rem}
+.row.two{grid-template-columns:1fr 1fr}
+.row.three{grid-template-columns:1fr 1fr 1fr}
+.row.last{margin-bottom:0}
+.field{display:flex;flex-direction:column;gap:6px}
+.field-label{
+  font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--ink3);font-weight:400;
+}
+.req-dot{color:var(--danger)}
+
+input[type=text],input[type=date],input[type=number],select,textarea{
+  font-family:var(--sans);font-weight:300;
+  font-size:14px;color:var(--ink);
+  background:transparent;
+  border:none;border-bottom:0.5px solid var(--line-md);
+  padding:7px 0;outline:none;
+  transition:border-color .2s;
+  width:100%;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--brand)}
+input.err,select.err,textarea.err{border-color:var(--danger)}
+input::placeholder,textarea::placeholder{color:var(--ink3);font-weight:300}
+textarea{resize:vertical;min-height:72px;line-height:1.7}
+select{
+  appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239A9A92' stroke-width='1' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 3px center;
+  padding-right:18px;
+}
+.char-row{display:flex;justify-content:flex-end}
+.char-count{font-size:10px;color:var(--ink3);letter-spacing:.04em}
+
+/* ── Divider ── */
+.divider{height:0.5px;background:var(--line);margin:3rem 0}
+
+/* ── Type tags (pill toggle) ── */
+.tag-grid{display:flex;flex-wrap:wrap;gap:7px}
+.tag{
+  font-size:12px;font-weight:300;letter-spacing:.04em;
+  color:var(--ink2);
+  border:0.5px solid var(--line-md);
+  padding:6px 16px;border-radius:40px;
+  cursor:pointer;transition:all .15s;
+  background:var(--white);
+  user-select:none;
+}
+.tag:hover{border-color:var(--brand);color:var(--brand-dk)}
+.tag.on{border-color:var(--brand);color:var(--brand-dk);background:var(--brand-lt)}
+
+/* ── Size table ── */
+.size-table{width:100%;border-collapse:collapse}
+.size-table thead tr{border-bottom:0.5px solid var(--line-md)}
+.size-table th{
+  padding:5px 10px;text-align:left;
+  font-size:9px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink3);font-weight:400;
+}
+.size-table td{
+  padding:9px 10px;
+  border-bottom:0.5px solid var(--line);
+  vertical-align:middle;
+}
+.size-table tr:last-child td{border-bottom:none}
+.size-table tr:hover td{background:rgba(91,207,222,.08)}
+.sn{font-size:13px;font-weight:300;color:var(--ink)}
+.sd{font-size:11px;color:var(--ink3);font-family:monospace;letter-spacing:.02em}
+.sl{font-size:11px;color:var(--ink3)}
+input[type=checkbox]{accent-color:var(--brand);cursor:pointer;width:14px;height:14px}
+input[type=number].qty{
+  width:44px;font-size:11px;padding:4px 0;
+  text-align:center;
+}
+
+/* ── Day pills ── */
+.day-pills{display:flex;gap:8px;flex-wrap:wrap}
+.day-pill{
+  font-size:12px;font-weight:300;letter-spacing:.04em;
+  color:var(--ink2);
+  border:0.5px solid var(--line-md);
+  padding:6px 18px;border-radius:40px;
+  cursor:pointer;transition:all .15s;
+  background:var(--white);user-select:none;
+}
+.day-pill:hover{border-color:var(--brand);color:var(--brand-dk)}
+.day-pill.on{border-color:var(--brand);color:var(--brand-dk);background:var(--brand-lt)}
+.day-hint{font-size:10px;color:var(--ink3);margin-top:6px;letter-spacing:.02em}
+
+/* ── Error msg ── */
+.err-strip{
+  display:none;
+  font-size:11px;font-weight:300;
+  color:var(--danger);
+  padding:10px 0;
+  border-top:0.5px solid rgba(184,64,64,.2);
+  letter-spacing:.02em;
+}
+.err-strip.show{display:block}
+
+/* ── Submit ── */
+.submit-row{
+  padding-top:3rem;
+  border-top:0.5px solid var(--line-md);
+  display:flex;align-items:flex-end;
+  justify-content:space-between;gap:1.5rem;
+}
+.submit-meta{
+  font-size:12px;font-weight:300;
+  color:var(--ink3);line-height:1.9;letter-spacing:.02em;
+}
+.submit-meta strong{color:var(--ink2);font-weight:400}
+.btn-submit{
+  background:var(--ink);color:var(--white);
+  border:none;
+  padding:11px 32px;
+  font-family:var(--sans);font-weight:300;font-size:12px;
+  letter-spacing:.14em;text-transform:uppercase;
+  cursor:pointer;flex-shrink:0;
+  transition:opacity .15s;
+  white-space:nowrap;
+}
+.btn-submit:hover{opacity:.72}
+.btn-submit:active{opacity:.55}
+.footer-note{
+  text-align:center;
+  font-size:10px;color:var(--ink3);
+  letter-spacing:.08em;margin-top:2rem;
+}
+
+/* ── Success screen ── */
+#successScreen{
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding:6rem 2rem 4rem;
+  gap:1.25rem;
+  min-height:60vh;
+  justify-content:center;
+}
+.success-mark{
+  width:48px;height:48px;
+  border:0.5px solid var(--brand);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.success-mark svg{color:var(--brand)}
+#successScreen h2{
+  font-family:var(--serif);font-size:22px;font-weight:400;
+  color:var(--ink);letter-spacing:.02em;
+}
+#successScreen p{
+  font-size:13px;font-weight:300;color:var(--ink2);line-height:1.9;
+}
+.summary-box{
+  width:100%;max-width:440px;
+  border-top:0.5px solid var(--line-md);
+  border-bottom:0.5px solid var(--line-md);
+  padding:1rem 0;
+}
+.s-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:6px 0;border-bottom:0.5px solid var(--line);
+  gap:1rem;
+}
+.s-row:last-child{border-bottom:none}
+.s-key{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.s-val{font-size:12px;font-weight:400;color:var(--ink);text-align:right;white-space:pre-line}
+.btn-reset{
+  background:transparent;
+  border:0.5px solid var(--line-md);
+  padding:9px 24px;
+  font-family:var(--sans);font-weight:300;font-size:10px;
+  letter-spacing:.12em;text-transform:uppercase;
+  cursor:pointer;color:var(--ink2);
+  transition:border-color .15s;
+}
+.btn-reset:hover{border-color:var(--brand);color:var(--brand-dk)}
+
+/* ── Mobile ── */
+@media(max-width:520px){
+  body{padding:0 0 4rem}
+  .site-header{padding:2.5rem 1rem 1.5rem}
+  .page{padding:0 1.1rem}
+  .row.two,.row.three{grid-template-columns:1fr}
+  .submit-row{flex-direction:column;align-items:stretch}
+  .btn-submit{text-align:center;padding:13px}
+  .size-table th:nth-child(4),.size-table td:nth-child(4){display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="formPage">
+  <!-- Header -->
+  <div class="site-header">
+    <img src="data:image/jpeg;base64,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" alt="淨淨 Clean Clean">
+    <div class="sub">美學設計部 &ensp;·&ensp; 設計需求單</div>
+  </div>
+
+  <div class="page">
+    <!-- Progress -->
+    <div class="progress-row">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <span class="progress-pct" id="progressLabel">0%</span>
+    </div>
+
+    <!-- Notice -->
+    <div class="notice">
+      <div class="notice-accent"></div>
+      <div>一般需求請提前 <strong style="font-weight:400">7 個工作天</strong> 提出；如需當天，請先與設計部確認排程，再填此表單。</div>
+    </div>
+
+    <!-- 01 申請人 -->
+    <div class="section">
+      <div class="section-eyebrow">
+        <span class="section-num">01</span>
+        <span class="section-title">申請人資訊</span>
+      </div>
+      <div class="row two last">
+        <div class="field">
+          <div class="field-label">部門 / 姓名 <span class="req-dot">*</span></div>
+          <select id="applicant"><option value="">請選擇</option></select>
+        </div>
+        <div class="field">
+          <div class="field-label">所屬專案 / 活動</div>
+          <input type="text" id="project" placeholder="ex. 母親節促銷活動">
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 02 需求類型 -->
+    <div class="section">
+      <div class="section-eyebrow">
+        <span class="section-num">02</span>
+        <span class="section-title">需求類型<span class="section-req">*　可複選</span></span>
+      </div>
+      <div class="tag-grid" id="typeGrid">
+        <div class="tag" data-t="百貨 / 門市">百貨 / 門市</div>
+        <div class="tag" data-t="官網">官網</div>
+        <div class="tag" data-t="LINE">LINE</div>
+        <div class="tag" data-t="粉專">粉專</div>
+        <div class="tag" data-t="贈品">贈品</div>
+        <div class="tag" data-t="經銷商">經銷商</div>
+        <div class="tag" data-t="CRM">CRM</div>
+        <div class="tag" data-t="戶外廣告">戶外廣告</div>
+        <div class="tag" data-t="廣告投放">廣告投放</div>
+        <div class="tag" data-t="蝦皮">蝦皮</div>
+        <div class="tag" data-t="MO 店">MO 店</div>
+        <div class="tag" data-t="異業合作">異業合作</div>
+        <div class="tag" data-t="其它">其它</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 03 輸出尺寸 -->
+    <div class="section">
+      <div class="section-eyebrow">
+        <span class="section-num">03</span>
+        <span class="section-title">輸出尺寸</span>
+      </div>
+
+      <table class="size-table" id="sizeTable">
+        <thead><tr>
+          <th style="width:22px"></th>
+          <th>版位名稱</th>
+          <th>尺寸</th>
+          <th>限制</th>
+          <th style="width:52px">數量</th>
+        </tr></thead>
+        <tbody>
+          <tr><td><input type="checkbox" class="size-row-check" data-name="官網BN" data-dim="2000×2000px" data-limit="不限"></td><td class="sn">官網 BN</td><td class="sd">2000×2000px</td><td class="sl">不限</td><td><input type="number" class="qty size-qty" placeholder="1" disabled></td></tr>
+          <tr><td><input type="checkbox" class="size-row-check" data-name="官網Banner" data-dim="2000×1000px" data-limit="不限"></td><td class="sn">官網 Banner</td><td class="sd">2000×1000px</td><td class="sl">不限</td><td><input type="number" class="qty size-qty" placeholder="1" disabled></td></tr>
+          <tr><td><input type="checkbox" class="size-row-check" data-name="分類頁BN" data-dim="1920×896px" data-limit="不限"></td><td class="sn">分類頁 BN</td><td class="sd">1920×896px</td><td class="sl">不限</td><td><input type="number" class="qty size-qty" placeholder="1" disabled></td></tr>
+          <tr><td><input type="checkbox" class="size-row-check" data-name="會員登入頁BN" data-dim="1840×1040px" data-limit="&lt;10MB"></td><td class="sn">會員登入頁 BN</td><td class="sd">1840×1040px</td><td class="sl">&lt;10MB</td><td><input type="number" class="qty size-qty" placeholder="1" disabled></td></tr>
+          <tr><td><input type="checkbox" class="size-row-check" data-name="APP彈跳廣告" data-dim="360×500px" data-limit="&lt;400K"></td><td class="sn">APP 彈跳廣告</td><td class="sd">360×500px</td><td class="sl">&lt;400K</td><td><input type="number" class="qty size-qty" placeholder="1" disabled></td></tr>
+          <tr><td><input type="checkbox" class="size-row-check" data-name="LINE Push" data-dim="1040×1040px" data-limit="不限"></td><td class="sn">LINE Push</td><td class="sd">1040×1040px</td><td class="sl">不限</td><td><input type="number" class="qty size-qty" placeholder="1" disabled></td></tr>
+          <tr><td><input type="checkbox" class="size-row-check" data-name="蝦皮BN橫幅" data-dim="1200×518px" data-limit="&lt;2MB"></td><td class="sn">蝦皮 BN（橫幅）</td><td class="sd">1200×518px</td><td class="sl">&lt;2MB</td><td><input type="number" class="qty size-qty" placeholder="1" disabled></td></tr>
+          <tr><td><input type="checkbox" class="size-row-check" data-name="蝦皮BN正方" data-dim="1280×1280px" data-limit="&lt;2MB"></td><td class="sn">蝦皮 BN（正方）</td><td class="sd">1280×1280px</td><td class="sl">&lt;2MB</td><td><input type="number" class="qty size-qty" placeholder="1" disabled></td></tr>
+          <tr><td><input type="checkbox" class="size-row-check" data-name="蝦皮BN自由" data-dim="自由尺寸" data-limit="&lt;2MB"></td><td class="sn">蝦皮 BN（自由）</td><td class="sd">自由尺寸</td><td class="sl">&lt;2MB</td><td><input type="number" class="qty size-qty" placeholder="1" disabled></td></tr>
+          <tr><td><input type="checkbox" class="size-row-check" data-name="MO店BN橫幅" data-dim="1220×610px" data-limit="&lt;200K"></td><td class="sn">MO 店 BN（橫幅）</td><td class="sd">1220×610px</td><td class="sl">&lt;200K</td><td><input type="number" class="qty size-qty" placeholder="1" disabled></td></tr>
+          <tr><td><input type="checkbox" class="size-row-check" data-name="MO店BN正方" data-dim="1000×1000px" data-limit="&lt;200K"></td><td class="sn">MO 店 BN（正方）</td><td class="sd">1000×1000px</td><td class="sl">&lt;200K</td><td><input type="number" class="qty size-qty" placeholder="1" disabled></td></tr>
+          <tr><td><input type="checkbox" class="size-row-check" data-name="A4" data-dim="210×297mm" data-limit="不限"></td><td class="sn">A4（印刷）</td><td class="sd">210×297mm</td><td class="sl">不限</td><td><input type="number" class="qty size-qty" placeholder="1" disabled></td></tr>
+          <tr><td><input type="checkbox" class="size-row-check" data-name="A5" data-dim="148×210mm" data-limit="不限"></td><td class="sn">A5（印刷）</td><td class="sd">148×210mm</td><td class="sl">不限</td><td><input type="number" class="qty size-qty" placeholder="1" disabled></td></tr>
+        </tbody>
+      </table>
+
+      <div class="row three" style="margin-top:1.5rem">
+        <div class="field">
+          <div class="field-label">自訂尺寸</div>
+          <input type="text" id="customSize" placeholder="ex. 800×400px">
+        </div>
+        <div class="field">
+          <div class="field-label">大小限制</div>
+          <select id="customLimit">
+            <option>不限</option><option>&lt;200K</option><option>&lt;400K</option>
+            <option>&lt;2MB</option><option>自訂</option>
+          </select>
+        </div>
+        <div class="field">
+          <div class="field-label">數量</div>
+          <input type="number" id="customQty" placeholder="1" min="1">
+        </div>
+      </div>
+      <div class="row two last" style="margin-top:1.25rem">
+        <div class="field">
+          <div class="field-label">檔案格式</div>
+          <select id="fileFormat">
+            <option>JPG</option><option>PNG</option><option>實體</option><option>其它</option>
+          </select>
+        </div>
+        <div class="field">
+          <div class="field-label">補充說明（尺寸）</div>
+          <input type="text" id="sizeNote" placeholder="ex. 需含出血邊距 3mm">
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 04 時間 -->
+    <div class="section">
+      <div class="section-eyebrow">
+        <span class="section-num">04</span>
+        <span class="section-title">截止時間</span>
+      </div>
+      <div class="row two last">
+        <div class="field">
+          <div class="field-label">需要完成日期 <span class="req-dot">*</span></div>
+          <input type="date" id="deadline">
+        </div>
+        <div class="field">
+          <div class="field-label">所需工作天 <span class="req-dot">*</span></div>
+          <div class="day-pills" id="urgencyPills" style="margin-top:6px">
+            <div class="day-pill on" data-level="14 個工作天">14 天</div>
+            <div class="day-pill" data-level="7 個工作天">7 天</div>
+            <div class="day-pill" data-level="1–2 個工作天">1–2 天</div>
+          </div>
+          <div class="day-hint">大檔活動（多尺寸 / 印刷品）請預留 14 天</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 05 需求說明 -->
+    <div class="section">
+      <div class="section-eyebrow">
+        <span class="section-num">05</span>
+        <span class="section-title">需求說明</span>
+      </div>
+
+      <div class="row" style="margin-bottom:1.5rem">
+        <div class="field">
+          <div class="field-label">主要訴求 / 設計目的 <span class="req-dot">*</span></div>
+          <textarea id="purpose" maxlength="400" placeholder="說明設計目標與視覺方向。ex. 母親節主打天然香氛洗衣精，訴求溫暖清新，以莫蘭迪粉為主色。"></textarea>
+          <div class="char-row"><span class="char-count" id="purposeCount">0 / 400</span></div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-bottom:1.5rem">
+        <div class="field">
+          <div class="field-label">主要文案 / 需出現文字</div>
+          <textarea id="copy" style="min-height:60px" placeholder="Logo、Slogan、活動名稱、折扣資訊、時間等"></textarea>
+        </div>
+      </div>
+
+      <div class="row two" style="margin-bottom:1.5rem">
+        <div class="field">
+          <div class="field-label">主要產品品項</div>
+          <textarea id="product" style="min-height:60px" placeholder="品項名稱與規格"></textarea>
+        </div>
+        <div class="field">
+          <div class="field-label">目標受眾</div>
+          <textarea id="audience" style="min-height:60px" placeholder="ex. 25–35 歲女性、家庭主婦"></textarea>
+        </div>
+      </div>
+
+      <div class="row" style="margin-bottom:1.5rem">
+        <div class="field">
+          <div class="field-label">風格偏好</div>
+          <div class="tag-grid" id="styleChips" style="margin-top:6px">
+            <div class="tag" data-s="清新自然">清新自然</div>
+            <div class="tag" data-s="簡約現代">簡約現代</div>
+            <div class="tag" data-s="溫暖居家">溫暖居家</div>
+            <div class="tag" data-s="高端質感">高端質感</div>
+            <div class="tag" data-s="活潑趣味">活潑趣味</div>
+            <div class="tag" data-s="節慶喜慶">節慶喜慶</div>
+            <div class="tag" data-s="韓系莫蘭迪">韓系莫蘭迪</div>
+            <div class="tag" data-s="日系淡雅">日系淡雅</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row last">
+        <div class="field">
+          <div class="field-label">參考圖 / 靈感連結</div>
+          <input type="text" id="refLink" placeholder="Google Drive 或 Pinterest 網址">
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 06 備註 -->
+    <div class="section">
+      <div class="section-eyebrow">
+        <span class="section-num">06</span>
+        <span class="section-title">補充備註</span>
+      </div>
+      <div class="row last">
+        <div class="field">
+          <div class="field-label">其他說明 / 特別注意事項</div>
+          <textarea id="note" style="min-height:60px" placeholder="任何需要設計部特別留意的事項"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="err-strip" id="errMsg"></div>
+
+    <!-- Submit -->
+    <div class="submit-row">
+      <div class="submit-meta">
+        送出後設計部將在 <strong>1 個工作天</strong> 內確認<br>
+        急件請同時在 LINE 群通知
+      </div>
+      <button class="btn-submit" onclick="handleSubmit()">送出需求單</button>
+    </div>
+
+    <p class="footer-note">淨淨美學設計部 &ensp;·&ensp; 內部使用 &ensp;·&ensp; © 2026 CleanClean</p>
+  </div>
+</div>
+
+<!-- ══ SUCCESS ══ -->
+<div class="page" id="successScreen">
+  <div class="success-mark">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+  </div>
+  <h2>需求單已送出</h2>
+  <p>設計部會盡快確認並回覆<br>有緊急狀況請直接 LINE 通知</p>
+  <div class="summary-box" id="summaryBox"></div>
+  <button class="btn-reset" onclick="resetForm()">再填一張</button>
+  <p class="footer-note">淨淨美學設計部 · 內部使用</p>
+</div>
+
+<script>
+const S = { types: [], styles: [], urgency: '14 個工作天' };
+function toggleArr(a,v){const i=a.indexOf(v);if(i>-1)a.splice(i,1);else a.push(v)}
+
+/* Tags */
+document.getElementById('typeGrid').addEventListener('click', e => {
+  const c = e.target.closest('.tag'); if(!c) return;
+  toggleArr(S.types, c.dataset.t); c.classList.toggle('on'); updateProgress();
+});
+document.getElementById('styleChips').addEventListener('click', e => {
+  const c = e.target.closest('.tag'); if(!c) return;
+  toggleArr(S.styles, c.dataset.s); c.classList.toggle('on');
+});
+
+/* Size table */
+document.getElementById('sizeTable').addEventListener('change', e => {
+  if(!e.target.classList.contains('size-row-check')) return;
+  const qty = e.target.closest('tr').querySelector('.size-qty');
+  qty.disabled = !e.target.checked;
+  if(e.target.checked) qty.focus(); else qty.value='';
+});
+
+/* Day pills */
+document.getElementById('urgencyPills').addEventListener('click', e => {
+  const p = e.target.closest('.day-pill'); if(!p) return;
+  document.querySelectorAll('.day-pill').forEach(x => x.classList.remove('on'));
+  S.urgency = p.dataset.level; p.classList.add('on');
+});
+
+/* Char count */
+document.getElementById('purpose').addEventListener('input', function(){
+  document.getElementById('purposeCount').textContent = this.value.length + ' / 400';
+  updateProgress();
+});
+
+/* Progress */
+const REQ_FIELDS = ['applicant','deadline','purpose'];
+function updateProgress(){
+  let n = 0;
+  const total = REQ_FIELDS.length + 1;
+  REQ_FIELDS.forEach(id => { if(document.getElementById(id).value.trim()) n++; });
+  if(S.types.length) n++;
+  const pct = Math.round(n/total*100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = pct + '%';
+}
+REQ_FIELDS.forEach(id => {
+  const el = document.getElementById(id);
+  if(el) el.addEventListener('change', updateProgress);
+});
+
+/* Collect sizes */
+function collectSizes(){
+  const parts = [];
+  document.querySelectorAll('.size-row-check:checked').forEach(cb => {
+    const tr = cb.closest('tr');
+    const qty = tr.querySelector('.size-qty').value || '1';
+    parts.push(cb.dataset.name + '（' + cb.dataset.dim + '）× ' + qty);
+  });
+  const c = document.getElementById('customSize').value.trim();
+  if(c) parts.push(c + '（' + document.getElementById('customLimit').value + '）× ' + (document.getElementById('customQty').value||'1'));
+  return parts.join('\n');
+}
+
+/* Validate */
+function validate(){
+  document.querySelectorAll('input,select,textarea').forEach(el => el.classList.remove('err'));
+  const checks = [
+    {id:'applicant', msg:'請選擇申請人'},
+    {id:'deadline',  msg:'請選擇需要完成的日期'},
+    {id:'purpose',   msg:'請說明設計目的'},
+  ];
+  for(const c of checks){
+    const el = document.getElementById(c.id);
+    if(!el.value.trim()){ el.classList.add('err'); el.scrollIntoView({behavior:'smooth',block:'center'}); return c.msg; }
+  }
+  if(!S.types.length) return '請至少選擇一種需求類型';
+  const today = new Date(); today.setHours(0,0,0,0);
+  if(new Date(document.getElementById('deadline').value) < today) return '截止日期不能是過去的日期';
+  return null;
+}
+
+/* ── Google Apps Script URL ── */
+const SCRIPT_URL = 'YOUR_APPS_SCRIPT_URL_HERE';
+
+/* Submit */
+async function handleSubmit(){
+  const errEl = document.getElementById('errMsg');
+  const err = validate();
+  if(err){ errEl.textContent = '⚠ ' + err; errEl.classList.add('show'); errEl.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  errEl.classList.remove('show');
+
+  const applicant = document.getElementById('applicant').value;
+  const parts = applicant.split('｜');
+  const sizes = collectSizes();
+
+  const record = {
+    id:        Date.now(),
+    timestamp: new Date().toLocaleString('zh-TW'),
+    name:      parts[1] || applicant,
+    dept:      parts[0] || '',
+    applicant,
+    project:   document.getElementById('project').value.trim(),
+    types:     S.types.join('、'),
+    sizes,
+    fileFormat:document.getElementById('fileFormat').value,
+    deadline:  document.getElementById('deadline').value,
+    urgency:   S.urgency,
+    purpose:   document.getElementById('purpose').value.trim(),
+    copy:      document.getElementById('copy').value.trim(),
+    product:   document.getElementById('product').value.trim(),
+    audience:  document.getElementById('audience').value.trim(),
+    styles:    S.styles.join('、'),
+    refLink:   document.getElementById('refLink').value.trim(),
+    note:      document.getElementById('note').value.trim(),
+    status:    '待確認',
+  };
+
+  /* Build summary card */
+  document.getElementById('summaryBox').innerHTML = [
+    ['申請人',   record.applicant],
+    ['需求類型', record.types  || '—'],
+    ['輸出尺寸', record.sizes  || '—'],
+    ['截止日期', record.deadline],
+    ['工作天',   record.urgency],
+    ['檔案格式', record.fileFormat],
+  ].map(([k,v]) => `<div class="s-row"><span class="s-key">${k}</span><span class="s-val">${v}</span></div>`).join('');
+
+  /* Always save to localStorage as backup */
+  const ex = JSON.parse(localStorage.getItem('cc_briefs')||'[]');
+  ex.push(record);
+  localStorage.setItem('cc_briefs', JSON.stringify(ex));
+
+  /* Send to Google Sheets if URL is set */
+  if(SCRIPT_URL && SCRIPT_URL !== 'YOUR_APPS_SCRIPT_URL_HERE'){
+    const btn = document.querySelector('.btn-submit');
+    const originalText = btn.textContent;
+    btn.textContent = '送出中…';
+    btn.disabled = true;
+    btn.style.opacity = '.5';
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(record),
+      });
+    } catch(e) {
+      console.warn('Sheets sync failed, saved locally:', e);
+    }
+    btn.textContent = originalText;
+    btn.disabled = false;
+    btn.style.opacity = '';
+  }
+
+  document.getElementById('formPage').style.display = 'none';
+  document.getElementById('successScreen').style.display = 'flex';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function resetForm(){
+  document.getElementById('formPage').style.display = 'block';
+  document.getElementById('successScreen').style.display = 'none';
+  document.querySelectorAll('input[type=text],input[type=date],input[type=number],textarea').forEach(el => el.value='');
+  document.querySelectorAll('select').forEach(el => el.selectedIndex=0);
+  document.querySelectorAll('.tag').forEach(el => el.classList.remove('on'));
+  document.querySelectorAll('.size-row-check').forEach(cb => { cb.checked=false; cb.closest('tr').querySelector('.size-qty').disabled=true; cb.closest('tr').querySelector('.size-qty').value=''; });
+  document.querySelectorAll('.day-pill').forEach(el => el.classList.remove('on'));
+  document.querySelector('[data-level="14 個工作天"]').classList.add('on');
+  S.types=[]; S.styles=[]; S.urgency='14 個工作天';
+  document.getElementById('purposeCount').textContent='0 / 400';
+  document.getElementById('errMsg').classList.remove('show');
+  updateProgress(); window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* Members */
+const DEFAULT_MEMBERS = {
+  '營運管理部':['妮妮','美鳳','如如','鈺婷','小瑄','白白'],
+  '行銷增長部（客戶關係）':['Emily','采妮','詠婕'],
+  '行銷增長部（電商平台）':['饅頭','冠達','羽芯'],
+  '行銷增長部（行銷企劃）':['戴戴','阿芸','跳跳','媛媛','Cara','傳傳'],
+  '行銷增長部（專櫃門市）':['于婷','可可','小豬'],
+  '美學設計部':['酥酥','VIDA','Moon'],
+  '主管':['笙閒','蕭婷文'],
+};
+function buildApplicantSelect(){
+  const m = JSON.parse(localStorage.getItem('cc_members')||'null') || DEFAULT_MEMBERS;
+  const sel = document.getElementById('applicant');
+  const prev = sel.value;
+  sel.innerHTML = '<option value="">請選擇</option>';
+  Object.entries(m).forEach(([dept, names]) => {
+    if(!names.length) return;
+    const g = document.createElement('optgroup'); g.label = dept;
+    names.forEach(n => { const o=document.createElement('option'); o.value=dept+'｜'+n; o.textContent=dept+'｜'+n; g.appendChild(o); });
+    sel.appendChild(g);
+  });
+  if(prev) sel.value = prev;
+}
+buildApplicantSelect();
+window.addEventListener('storage', e => { if(e.key==='cc_members'||e.key==='cc_members_updated') buildApplicantSelect(); });
+
+updateProgress();
+</script>
+</body>
+</html>
